@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Calculateur de moyenne – Électrotechnique</title>
+<style>
+body { font-family: Arial; background:#f4f6f8; padding:20px; }
+h2 { text-align:center; }
+table { width:100%; border-collapse:collapse; background:white; }
+th, td { border:1px solid #ccc; padding:6px; text-align:center; }
+th { background:#e9ecef; }
+input { width:60px; }
+.result { font-weight:bold; }
+.green { color:green; }
+.red { color:red; }
+</style>
+</head>
+
+<body>
+
+<h2>Calculateur de moyenne – Électrotechnique 2ᵉ année</h2>
+
+<table>
+<tr>
+<th>Module</th><th>TD</th><th>TP</th><th>Examen</th><th>Coef</th><th>Moyenne</th>
+</tr>
+
+<tr><td>Analyse 3</td><td><input id="td1"></td><td></td><td><input id="ex1"></td><td>3</td><td id="m1"></td></tr>
+<tr><td>Analyse numérique</td><td><input id="td2"></td><td><input id="tp2"></td><td><input id="ex2"></td><td>3</td><td id="m2"></td></tr>
+<tr><td>ELP</td><td><input id="td3"></td><td><input id="tp3"></td><td><input id="ex3"></td><td>3</td><td id="m3"></td></tr>
+<tr><td>Mécanique 2</td><td><input id="td4"></td><td></td><td><input id="ex4"></td><td>2</td><td id="m4"></td></tr>
+<tr><td>OV</td><td><input id="td5"></td><td><input id="tp5"></td><td><input id="ex5"></td><td>3</td><td id="m5"></td></tr>
+<tr><td>DAO</td><td></td><td><input id="tp6"></td><td></td><td>1</td><td id="m6"></td></tr>
+<tr><td>Python</td><td></td><td><input id="tp7"></td><td><input id="ex7"></td><td>2</td><td id="m7"></td></tr>
+<tr><td>Énergie</td><td></td><td></td><td><input id="ex8"></td><td>1</td><td id="m8"></td></tr>
+<tr><td>Matériaux</td><td></td><td></td><td><input id="ex9"></td><td>1</td><td id="m9"></td></tr>
+
+</table>
+
+<br>
+<button onclick="calculer()">Calculer</button>
+
+<h3 id="semestre"></h3>
+
+<script>
+function v(id){ return parseFloat(document.getElementById(id)?.value) || 0; }
+
+function calculer(){
+let moyennes = [
+v("td1")*0.4 + v("ex1")*0.6,
+v("td2")*0.2 + v("tp2")*0.2 + v("ex2")*0.6,
+v("td3")*0.2 + v("tp3")*0.2 + v("ex3")*0.6,
+v("td4")*0.4 + v("ex4")*0.6,
+v("td5")*0.2 + v("tp5")*0.2 + v("ex5")*0.6,
+v("tp6"),
+v("tp7")*0.4 + v("ex7")*0.6,
+v("ex8"),
+v("ex9")
+];
+
+let coefs = [3,3,3,2,3,1,2,1,1];
+let total = 0, coefTotal = 0;
+
+for(let i=0;i<moyennes.length;i++){
+document.getElementById("m"+(i+1)).innerHTML = moyennes[i].toFixed(2);
+total += moyennes[i]*coefs[i];
+coefTotal += coefs[i];
+}
+
+let sem = total/coefTotal;
+let txt = "Moyenne du semestre : " + sem.toFixed(2);
+document.getElementById("semestre").innerHTML = sem>=10 ? txt+" ✅" : txt+" ❌";
+document.getElementById("semestre").className = sem>=10 ? "green" : "red";
+}
+</script>
+
+</body>
+                                                           </html>
